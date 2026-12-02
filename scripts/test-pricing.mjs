@@ -12,13 +12,14 @@ const expected = {
 for (const plan of pricingPlans) {
   assert.deepEqual([plan.price.monthly, plan.price.annual, plan.maxUsers, plan.storageGB, plan.miraUnitsPerUser], expected[plan.id]);
   assert(plan.features.some(feature => feature.name.includes(`${plan.storageGB} GB shared company storage`) && feature.included));
-  assert(plan.features.some(feature => feature.name === `Up to ${plan.maxUsers} users` && feature.included));
+  assert(plan.features.some(feature => feature.name === (plan.id === 'enterprise' ? '500+ users' : `Up to ${plan.maxUsers} users`) && feature.included));
   if (plan.miraUnitsPerUser) assert(plan.features.some(feature => feature.name === `MIRA: ${plan.miraUnitsPerUser} units/user/month` && feature.included));
 }
 assert(pricingPlans[0].features.some(feature => feature.name === 'Team chat' && feature.included));
 assert(pricingPlans[0].features.some(feature => feature.name === 'Projects & task coordination' && feature.included));
 assert(pricingPlans[0].features.some(feature => feature.name === 'Expense management' && feature.included));
 assert(pricingPlans[3].features.some(feature => feature.name === 'MIRA allocation agreed in your quote'));
+assert(!pricingPlans[3].features.some(feature => feature.name === 'Up to 500 users'));
 assert(pricingTerms.includes('not a raw model token'));
 assert(pricingFaqs.some(faq => faq.question.includes('reach a limit')));
 assert(!pricingFaqs.some(faq => /are pro-rated/.test(faq.answer)));

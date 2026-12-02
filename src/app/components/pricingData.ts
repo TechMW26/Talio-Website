@@ -128,14 +128,14 @@ export const pricingPlans: PricingPlan[] = [
     featured: false,
     gradient: 'from-orange-500 to-red-500',
     features: [
-      { name: 'Up to 500 users', included: true },
+      { name: '500+ users', included: true },
       { name: '100 GB shared company storage', included: true },
       { name: 'Professional feature set', included: true },
       { name: 'Custom integrations & API access', included: true },
       { name: 'Custom domain & advanced controls', included: true },
       { name: 'Strategic AI tools', included: true },
       { name: 'MIRA allocation agreed in your quote', included: true },
-      { name: 'Bespoke limits through a Custom plan', included: true },
+      { name: 'User capacity agreed in your quote', included: true },
       { name: 'Priority support', included: true },
     ],
     cta: 'Contact Sales',
@@ -160,7 +160,7 @@ export const pricingFaqs: PricingFaq[] = [
   },
   {
     question: 'Can we agree a different feature set or capacity?',
-    answer: 'Yes. A Custom subscription lets the Talio team configure your agreed features, active-user limit, shared storage and monthly Mira allowance. Enterprise supports up to 500 users and 100 GB as standard, with its Mira allocation set explicitly. Confirm any bespoke capacity and pricing in your quote.',
+    answer: 'Yes. Enterprise supports 500+ users, with the user capacity and Mira allowance agreed in your quote. Its standard shared storage is 100 GB. Your account has a defined user allocation, not unlimited seats. A Custom subscription is available for a different feature set or storage capacity.',
   },
   {
     question: 'What payment methods do you accept?',

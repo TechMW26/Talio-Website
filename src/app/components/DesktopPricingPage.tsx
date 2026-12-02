@@ -6,7 +6,7 @@ import { BookDemoPopup, type PlanInfo } from './BookDemoPopup';
 import { PricingBillingToggle } from './PricingBillingToggle';
 import { PricingChangeConfetti } from './PricingChangeConfetti';
 import { ElfsightReviewsSection } from './ElfsightReviewsSection';
-import { pricingFaqs, pricingPlans } from './pricingData';
+import { pricingFaqs, pricingPlans, pricingTerms } from './pricingData';
 import { useCompensatedMinWidth } from '@/app/hooks/useZoomCompensatedViewport';
 
 const PLAN_CONFETTI_COLORS: Record<string, string[]> = {
@@ -372,6 +372,8 @@ export function DesktopPricingPage() {
           })}
         </div>
       </motion.section>
+
+      <p aria-label="Plan usage terms" className="mx-auto max-w-5xl px-6 pb-14 text-center text-xs leading-relaxed text-gray-400">{pricingTerms}</p>
 
       <ElfsightReviewsSection
         sectionClassName="relative bg-black pb-16 md:pb-20 overflow-hidden"

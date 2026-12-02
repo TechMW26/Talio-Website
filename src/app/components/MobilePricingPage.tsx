@@ -6,7 +6,7 @@ import { BookDemoPopup, type PlanInfo } from './BookDemoPopup';
 import { PricingBillingToggle } from './PricingBillingToggle';
 import { ElfsightReviewsSection } from './ElfsightReviewsSection';
 import { PricingChangeConfetti } from './PricingChangeConfetti';
-import { pricingFaqs, pricingPlans } from './pricingData';
+import { pricingFaqs, pricingPlans, pricingTerms } from './pricingData';
 
 const PLAN_CONFETTI_COLORS: Record<string, string[]> = {
   Budget: ['bg-emerald-300', 'bg-teal-300', 'bg-cyan-300', 'bg-white'],
@@ -345,6 +345,8 @@ export function MobilePricingPage() {
           })}
         </div>
       </section>
+
+      <p aria-label="Plan usage terms" className="px-5 pb-10 text-xs leading-relaxed text-gray-400">{pricingTerms}</p>
 
       <ElfsightReviewsSection
         sectionClassName="relative bg-black pb-10 overflow-hidden"

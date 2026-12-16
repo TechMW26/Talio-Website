@@ -1,8 +1,16 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useInView } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { IoLogoMicrosoft } from 'react-icons/io5';
+import { SiApple } from 'react-icons/si';
+import { useLatestRelease } from '@/app/hooks/useLatestRelease';
+import { miraInstallers, miraReleasePage, miraTag } from '@/app/lib/miraRelease';
 
 const RobotHead = lazy(() => import('robot-heads').then(({ RobotHead }) => ({ default: RobotHead })));
+const desktopDownloads = [
+  { key: 'mac', platform: 'Mac', icon: SiApple, detail: 'Developer ID signed. Apple notarization pending.' },
+  { key: 'windows', platform: 'Windows', icon: IoLogoMicrosoft, detail: 'Windows x64. SmartScreen may show a warning.' },
+] as const;
 
 function FlightSuit() {
   return (
@@ -37,6 +45,8 @@ function FlightSuit() {
 }
 
 export function MiraHero({ reduceMotion }: { reduceMotion: boolean }) {
+  const { release, status } = useLatestRelease('/api/downloads/mira', 'default');
+  const downloads = release?.tagName === miraTag ? release.downloads : {};
   const portrait = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const visible = useInView(portrait, { initial: true });
@@ -68,9 +78,32 @@ export function MiraHero({ reduceMotion }: { reduceMotion: boolean }) {
           <p className="mira-kicker">MIRA for Talio</p>
           <h1 id="mira-heading">Give MIRA<br />the next step.</h1>
           <p className="mira-hero-description">Ask Talio’s Super Intelligence assistant to turn a conversation into assigned work.</p>
-          <div className="mira-actions">
-            <a className="mira-primary" href="#mira-explainer">See how it works <ArrowDown size="1em" aria-hidden="true" /></a>
+          <div className="mira-actions mira-desktop-downloads" role="group" aria-label="Download MIRA Desktop">
+            {desktopDownloads.map(({ key, platform, icon: Icon, detail }) => {
+              const available = downloads[key]?.isAvailable === true;
+              return (
+                <div key={key} className="mira-platform-download">
+                  {available ? (
+                    <a className="mira-primary" href={miraInstallers[key]} aria-describedby={`mira-${key}-signing`}>
+                      <Icon size="1.1em" aria-hidden="true" /> Download for {platform}
+                    </a>
+                  ) : (
+                    <button className="mira-primary" type="button" disabled>
+                      <Icon size="1.1em" aria-hidden="true" />
+                      {status === 'loading' ? `Download for ${platform}` : `${platform} download ${status === 'error' ? 'unavailable' : 'pending'}`}
+                    </button>
+                  )}
+                  {available && <small id={`mira-${key}-signing`}>{detail}</small>}
+                </div>
+              );
+            })}
+          </div>
+          <div className="mira-actions mira-hero-links">
+            <a className="mira-secondary" href="#mira-explainer">See how it works <ArrowDown size="1em" aria-hidden="true" /></a>
             <a className="mira-secondary" href="#mira-demo">Try an example <ArrowUpRight size="1em" aria-hidden="true" /></a>
+            {desktopDownloads.some(({ key }) => downloads[key]?.isAvailable === true) && (
+              <a className="mira-secondary" href={miraReleasePage}>Verify downloads <ArrowUpRight size="1em" aria-hidden="true" /></a>
+            )}
           </div>
         </div>
 

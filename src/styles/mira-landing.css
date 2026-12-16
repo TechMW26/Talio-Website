@@ -91,6 +91,22 @@
 .mira-landing .mira-secondary { color: #d4d4d8; }
 .mira-landing .mira-secondary:hover { color: #bfdbfe; }
 
+.mira-landing .mira-desktop-downloads { align-items: flex-start; gap: .85rem; }
+.mira-landing .mira-platform-download { display: grid; gap: .45rem; }
+.mira-landing .mira-platform-download small {
+  max-width: 13.4rem;
+  color: var(--mira-muted);
+  font-size: .78rem;
+  line-height: 1.4;
+}
+.mira-landing .mira-desktop-downloads :disabled {
+  color: #b6bdc8;
+  background: #272b33;
+  cursor: default;
+}
+.mira-landing .mira-hero-links { margin-block-start: .4rem; }
+.mira-landing .mira-hero-links a { padding-inline: 0; }
+
 .mira-landing .mira-portrait {
   position: relative;
   isolation: isolate;
@@ -307,6 +323,11 @@
   .mira-landing .mira-portrait-controls { right: -1%; }
   .mira-landing .mira-section { padding-block: 3rem; }
   .mira-landing .mira-conversation { min-height: 0; }
+}
+
+@container (max-width: 28rem) {
+  .mira-landing .mira-desktop-downloads { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .mira-landing .mira-platform-download small { max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

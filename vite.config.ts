@@ -4,6 +4,7 @@ import { defineConfig, loadEnv } from 'vite'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import miraDownloads from './api/downloads/mira'
 import { handleDemoBookingEmailRequest } from './server/demoBookingEmailService'
 import { getDownload, getDownloadCacheHeader, getDownloadErrorResponse, getLatestDownloadsPayload, type DownloadResult } from './server/downloadReleaseService'
 
@@ -101,6 +102,13 @@ function demoBookingEmailDevPlugin() {
           const response = getDownloadErrorResponse(error)
           sendJsonResponse(res, response.status, response.body)
         }
+      })
+
+      server.middlewares.use('/api/downloads/mira', async (req, res) => {
+        const response = await miraDownloads.fetch(new Request('http://localhost/api/downloads/mira', { method: req.method }))
+        res.statusCode = response.status
+        response.headers.forEach((value, key) => res.setHeader(key, value))
+        res.end(await response.text())
       })
 
       server.middlewares.use('/api/downloads/latest', async (req, res) => {

@@ -3,7 +3,7 @@ import { parseRelease } from '../lib/downloads';
 
 type Release = { tagName: string; downloads: Record<string, { isAvailable: boolean; sizeLabel?: string }> };
 
-export function useLatestRelease() {
+export function useLatestRelease(endpoint = '/api/downloads/latest', cache: RequestCache = 'no-store') {
   const [release, setRelease] = useState<Release | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -18,7 +18,7 @@ export function useLatestRelease() {
       controller = request;
       const timeout = window.setTimeout(() => request.abort(), 15000);
       try {
-        const response = await fetch('/api/downloads/latest', { cache: 'no-store', signal: request.signal });
+        const response = await fetch(endpoint, { cache, signal: request.signal });
         if (!response.ok) throw new Error('Release lookup failed');
         const next = parseRelease(await response.json());
         if (active && controller === request) { setRelease(next); setStatus('ready'); }
@@ -39,7 +39,7 @@ export function useLatestRelease() {
       document.removeEventListener('visibilitychange', onVisible);
       window.removeEventListener('online', onVisible);
     };
-  }, [attempt]);
+  }, [endpoint, cache, attempt]);
 
   return { release, status, retry };
 }

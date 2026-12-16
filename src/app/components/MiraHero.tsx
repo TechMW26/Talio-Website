@@ -81,6 +81,7 @@ export function MiraHero({ reduceMotion }: { reduceMotion: boolean }) {
           <div className="mira-actions mira-desktop-downloads" role="group" aria-label="Download MIRA Desktop">
             {desktopDownloads.map(({ key, platform, icon: Icon, detail }) => {
               const available = downloads[key]?.isAvailable === true;
+              const underReview = key === 'windows' && status === 'ready' && downloads.mac?.isAvailable === true && !available;
               return (
                 <div key={key} className="mira-platform-download">
                   {available ? (
@@ -88,12 +89,13 @@ export function MiraHero({ reduceMotion }: { reduceMotion: boolean }) {
                       <Icon size="1.1em" aria-hidden="true" /> Download for {platform}
                     </a>
                   ) : (
-                    <button className="mira-primary" type="button" disabled>
+                    <button className="mira-primary" type="button" disabled aria-describedby={underReview ? 'mira-windows-review' : undefined}>
                       <Icon size="1.1em" aria-hidden="true" />
                       {status === 'loading' ? `Download for ${platform}` : `${platform} download ${status === 'error' ? 'unavailable' : 'pending'}`}
                     </button>
                   )}
                   {available && <small id={`mira-${key}-signing`}>{detail}</small>}
+                  {underReview && <small id="mira-windows-review">Windows installer under security review.</small>}
                 </div>
               );
             })}

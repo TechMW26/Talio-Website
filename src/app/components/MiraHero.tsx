@@ -8,8 +8,8 @@ import { miraInstallers, miraReleasePage, miraTag } from '@/app/lib/miraRelease'
 
 const RobotHead = lazy(() => import('robot-heads').then(({ RobotHead }) => ({ default: RobotHead })));
 const desktopDownloads = [
-  { key: 'mac', platform: 'Mac', icon: SiApple, detail: 'Developer ID signed. Apple notarization pending.' },
-  { key: 'windows', platform: 'Windows', icon: IoLogoMicrosoft, detail: 'Windows x64. SmartScreen may show a warning.' },
+  { key: 'mac', platform: 'Mac', icon: SiApple, detail: 'macOS may block this signed app because Apple hasn’t notarized it.' },
+  { key: 'windows', platform: 'Windows', icon: IoLogoMicrosoft, detail: 'For 64-bit Windows. SmartScreen may warn that the publisher is unknown.' },
 ] as const;
 
 function FlightSuit() {
@@ -95,7 +95,7 @@ export function MiraHero({ reduceMotion }: { reduceMotion: boolean }) {
                     </button>
                   )}
                   {available && <small id={`mira-${key}-signing`}>{detail}</small>}
-                  {underReview && <small id="mira-windows-review">Windows installer under security review.</small>}
+                  {underReview && <small id="mira-windows-review">ClamAV flagged this installer. We’ve asked for a review.</small>}
                 </div>
               );
             })}

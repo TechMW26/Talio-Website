@@ -23,7 +23,7 @@ for (const [example, body, status, mac, windows] of [
 ]) {
   test(example, async t => {
     const fetch = t.mock.method(globalThis, 'fetch', async (url, options) => {
-      assert.equal(url, 'https://api.github.com/repos/TechMW26/MIRA/releases/tags/v1.2.0');
+      assert.equal(url, `https://api.github.com/repos/TechMW26/MIRA/releases/tags/${miraTag}`);
       assert.equal(new Headers(options.headers).has('Authorization'), false);
       return Response.json(body, { status });
     });
